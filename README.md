@@ -14,9 +14,9 @@ It's not a plugin after all so files need to be copied manually.
 1. Add 'PrefabPainter.cs' to an Actor.
 2. Open the 'Prefab List', click the plus sign or by manually typing the size of the list, add prefabs to the elements.
 3. Click the green **Start Painting** button to begin painting.
-- The button should turn red and show **Painting** while paiting.
+   - The button should turn red and show **Painting** while paiting.
 4. Click anywhere in the Editor viewport to paint the prefabs from the list onto geometry.
-- Only geometry with collisions are painted on.
+   - Only geometry with collisions are painted on.
 5. Click the now red button showing **Painting** to stop painting.
 
 ## Optional Controls
