@@ -1,6 +1,4 @@
 ﻿#if FLAX_EDITOR
-using System;
-using System.Collections.Generic;
 using FlaxEditor.CustomEditors;
 using FlaxEditor.CustomEditors.Editors;
 using FlaxEditor.CustomEditors.Elements;
@@ -14,24 +12,24 @@ namespace PrefabPainter
     {
         private bool isPainting = false;
         private bool continuousPaint = false;
-        private bool followSlope = false;
+        private bool followSurfaceNormal = false;
         private ButtonElement paintButton;
         private CheckBoxElement continuousPaintToggle;
-        private CheckBoxElement followSlopeToggle;
+        private CheckBoxElement followSurfaceNormalToggle;
         private Color buttonColor = Color.Green;
         private string paintButtonText;
         public override void Initialize(LayoutElementsContainer layout)
         {
             isPainting = (Values[0] as PrefabPainter).paintToggle;
             continuousPaint = (Values[0] as PrefabPainter).continuousPaint;
-            followSlope = (Values[0] as PrefabPainter).followSlope;
+            followSurfaceNormal = (Values[0] as PrefabPainter).followSurfaceNormal;
 
             layout.Label("Simple Prefab Painter", TextAlignment.Center);
             
             //Interactables
             paintButton = layout.Button("Start Painting", buttonColor, "Toggles painting");
             continuousPaintToggle = layout.Checkbox("Continuous Paint", "Enables click-and-drag painting");
-            followSlopeToggle = layout.Checkbox("Follow Slope", "Enables spawning to conform to sloped geometry");
+            followSurfaceNormalToggle = layout.Checkbox("Follow Surface Normal", "Align spawned prefab to surface normal");
             
             //Setting up state of paintButton
             PaintButtonVisuals();
@@ -43,10 +41,10 @@ namespace PrefabPainter
                 continuousPaintToggle.CheckBox.State = CheckBoxState.Checked;
 
             //Setting up state of followSlopeToggle
-            if(!followSlope)
-                followSlopeToggle.CheckBox.State = CheckBoxState.Default;
-            if(followSlope)
-                followSlopeToggle.CheckBox.State = CheckBoxState.Checked;
+            if(!followSurfaceNormal)
+                followSurfaceNormalToggle.CheckBox.State = CheckBoxState.Default;
+            if(followSurfaceNormal)
+                followSurfaceNormalToggle.CheckBox.State = CheckBoxState.Checked;
             
             layout.Space(20);
 
@@ -55,7 +53,7 @@ namespace PrefabPainter
 
             paintButton.Button.Clicked += ButtonClicked;
             continuousPaintToggle.CheckBox.StateChanged += ContinuousPaintChanged;
-            followSlopeToggle.CheckBox.StateChanged += FollowSlopeChanged;
+            followSurfaceNormalToggle.CheckBox.StateChanged += FollowSlopeChanged;
         }
 
         private void ButtonClicked()
@@ -101,13 +99,13 @@ namespace PrefabPainter
             //followSlopeToggle states, might do some other funky stuff later
             if(checkBox.State == CheckBoxState.Default)
             {
-                followSlope = false;
+                followSurfaceNormal = false;
             }
             if(checkBox.State == CheckBoxState.Checked)
             {
-                followSlope = true;
+                followSurfaceNormal = true;
             }
-            (Values[0] as PrefabPainter).followSlope = followSlope;
+            (Values[0] as PrefabPainter).followSurfaceNormal = followSurfaceNormal;
         }
     }
 }

@@ -19,7 +19,7 @@ public class PrefabPainter : Script
     public bool continuousPaint;
 
     [HideInEditor]
-    public bool followSlope;
+    public bool followSurfaceNormal;
 
     [Tooltip("Spacing between spawned prefabs when continuously painting")]
     public float prefabSpacing = 50f;
@@ -27,6 +27,7 @@ public class PrefabPainter : Script
     [EditorDisplay(null, "Prefab List")]
     [Tooltip("List of prefabs and their respective spawn settings")]
     public PrefabPainterData[] prefabPainterData;
+
     private RandomStream random;
     private MainEditorGizmoViewport viewport;
     private Ray mouseRay;
@@ -74,9 +75,9 @@ public class PrefabPainter : Script
                     Editor.Instance.SceneEditing.OnSelectionChanged();
                 }
                 //Select and spawn a random prefab from the list
-                if(!followSlope)
+                if(!followSurfaceNormal)
                     SpawnRandomPrefab(prefabPainterData, Actor, hit.Point, Vector3.Up, random);
-                if(followSlope)
+                if(followSurfaceNormal)
                     SpawnRandomPrefab(prefabPainterData, Actor, hit.Point, hit.Normal, random);
             }
         }
@@ -88,9 +89,9 @@ public class PrefabPainter : Script
             if(hit.Collider != null)
             {
                 //Select and spawn a random prefab from the list
-                if(!followSlope)
+                if(!followSurfaceNormal)
                     SpawnRandomPrefab(prefabPainterData, Actor, hit.Point, Vector3.Up, random);
-                if(followSlope)
+                if(followSurfaceNormal)
                     SpawnRandomPrefab(prefabPainterData, Actor, hit.Point, hit.Normal, random);
 
                 //Store last position for spacing
@@ -140,32 +141,37 @@ public class PrefabPainter : Script
             //Array containing only PrefabPainterData with enabled set to true
             PrefabPainterData prefabData = prefabDataList[random.RandRange(0, prefabDataList.Count - 1)];
             
+            Quaternion alignToNormal = Quaternion.FindBetween(Vector3.Up, normal);
+
             //Randomized position, with normalized offset
-            Vector3 posNormalized = new Vector3(
-                                                random.RandRange(-prefabData.positionOffset.X, prefabData.positionOffset.X),
-                                                random.RandRange(-prefabData.positionOffset.Y, prefabData.positionOffset.Y),
-                                                random.RandRange(-prefabData.positionOffset.Z, prefabData.positionOffset.Z)
+            Vector3 randomPosisiton = new Vector3(
+                                                random.RandRange(-prefabData.randomPositionOffset.X, prefabData.randomPositionOffset.X),
+                                                random.RandRange(-prefabData.randomPositionOffset.Y, prefabData.randomPositionOffset.Y),
+                                                random.RandRange(-prefabData.randomPositionOffset.Z, prefabData.randomPositionOffset.Z)
+                                                );
+            Vector3 randomPosisitonNormalized = new Vector3(
+                                                random.RandRange(-prefabData.randomPositionOffset.X, prefabData.randomPositionOffset.X),
+                                                random.RandRange(-prefabData.randomPositionOffset.Y, prefabData.randomPositionOffset.Y),
+                                                random.RandRange(-prefabData.randomPositionOffset.Z, prefabData.randomPositionOffset.Z)
                                                 ).Normalized;
-            
-            position += posNormalized * new Vector3(
-                                                    random.RandRange(-prefabData.positionOffset.X, prefabData.positionOffset.X),
-                                                    random.RandRange(-prefabData.positionOffset.Y, prefabData.positionOffset.Y),
-                                                    random.RandRange(-prefabData.positionOffset.Z, prefabData.positionOffset.Z)
-                                                    );
-            
+
+            //Rotate positions to align with normal
+            Vector3 alignedPosition = Vector3.Transform(prefabData.positionOffset + (randomPosisitonNormalized * randomPosisiton), alignToNormal);
+
+            position += alignedPosition;
+
             //Randomizing rotation
             Vector3 rotationOffset = new Vector3(
-                                        random.RandRange(prefabData.spawnRotationMin.X, prefabData.spawnRotationMax.X),
-                                        random.RandRange(prefabData.spawnRotationMin.Y, prefabData.spawnRotationMax.Y),
-                                        random.RandRange(prefabData.spawnRotationMin.Z, prefabData.spawnRotationMax.Z)
+                                        random.RandRange(prefabData.randomRotationMin.X, prefabData.randomRotationMax.X),
+                                        random.RandRange(prefabData.randomRotationMin.Y, prefabData.randomRotationMax.Y),
+                                        random.RandRange(prefabData.randomRotationMin.Z, prefabData.randomRotationMax.Z)
                                         );
             
-            Quaternion alignToNormal = Quaternion.FindBetween(Vector3.Up, normal);
             Quaternion localRotation = Quaternion.Euler(rotationOffset);
             Quaternion quaternion = alignToNormal * localRotation;
             
             //Randomizing scale
-            float randomScale = random.RandRange(prefabData.spawnScaleMin, prefabData.spawnScaleMax);
+            float randomScale = random.RandRange(prefabData.randomScaleMin, prefabData.randomScaleMax);
             Vector3 scale = new Vector3(
                                 randomScale,
                                 randomScale,

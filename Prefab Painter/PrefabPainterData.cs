@@ -1,6 +1,4 @@
 ﻿#if FLAX_EDITOR
-using System;
-using System.Collections.Generic;
 using FlaxEngine;
 
 namespace PrefabPainter;
@@ -13,19 +11,22 @@ public class PrefabPainterData
     [Tooltip("Specified prefab to include in random spawning")]
     public Prefab prefab;
 
-    [Tooltip("Positional offset from spawned center")]
+    [Tooltip("Absolute Positional offset when spawning")]
     public Vector3 positionOffset = new Vector3(0f, 0f, 0f);
 
-    [Tooltip("Minimum scale after spawning")]
-    public float spawnScaleMin = 1f;
+    [Tooltip("Random positional offset when spawning")]
+    public Vector3 randomPositionOffset = new Vector3(0f, 0f, 0f);
 
-    [Tooltip("Maximum scale after spawning")]
-    public float spawnScaleMax = 1f;
+    [Tooltip("Minimum random scale when spawning")]
+    public float randomScaleMin = 1f;
 
-    [Tooltip("Minimum rotation after spawning")]
-    public Vector3 spawnRotationMin = new Vector3(0f, 0f, 0f);
+    [Tooltip("Maximum random scale when spawning")]
+    public float randomScaleMax = 1f;
 
-    [Tooltip("Maximum rotation after spawning")]
-    public Vector3 spawnRotationMax = new Vector3(0f, 360f, 0f);
+    [Tooltip("Minimum random rotation when spawning")]
+    public Vector3 randomRotationMin = new Vector3(0f, 0f, 0f);
+
+    [Tooltip("Maximum random rotation when spawning")]
+    public Vector3 randomRotationMax = new Vector3(0f, 360f, 0f);
 }
 #endif

@@ -14,7 +14,7 @@ It's not a plugin after all so files need to be copied manually.
 1. Add 'PrefabPainter.cs' to an Actor.
 2. Open the 'Prefab List', click the plus sign or by manually typing the size of the list, add prefabs to the elements.
 3. Click the green **Start Painting** button to begin painting.
-   - The button should turn red and show **Painting** while paiting.
+   - The button should turn red and show **Painting** while painting.
 4. Click anywhere in the Editor viewport to paint the prefabs from the list onto geometry.
    - Only geometry with collisions are painted on.
 5. Click the now red button showing **Painting** to stop painting.
@@ -22,16 +22,17 @@ It's not a plugin after all so files need to be copied manually.
 ## Optional Controls
 
 - **Continuous Paint**: Enables click-and-drag painting. Very janky, would not suggest using this mode.
-- **Follow Slope**: Spawned prefabs align to the surface normal they are painted on.
+- **Follow Surface Normal**: Spawned prefabs align to the surface normal they are painted on.
 - **Prefab Spacing**: Spacing of prefabs when **Continuous Paint** mode is on. Otherwise does nothing.
 
 ## Prefab Settings
 
 - **Enable**: A toggle per prefab which dictates whether or not to include the prefab when painting.
 - **Prefab**: The reference to the prefab itself.
-- **Position Offset**: An offset in X, Y and Z directions of prefab when spawned.
-- **Spawn Scale Min** and **Spawn Scale Max**: Minimum and Maximum uniform scaling prefab when spawned.
-- **Spawn Rotation Min** and **Spawn Rotation Max**: Minimum and Maximum rotation along X, Y and Z axis of prefab when spawned. Works in conjunction with the **Follow Slope** toggle.
+- **Position Offset**: A non-random offset in X, Y and Z directions of prefab when spawned.
+- **Random Position Offset**: A randomized positional offset when spawned.
+- **Random Scale Min** and **Random Scale Max**: A randomized Minimum and Maximum uniform scaling of the prefab when spawned.
+- **Random Rotation Min** and **Random Rotation Max**: A randomizedMinimum and Maximum rotation along X, Y and Z axis of the prefab when spawned. Works in conjunction with the **Follow Surface Normal** toggle.
 
 ## Notes
 
@@ -39,5 +40,4 @@ It's not a plugin after all so files need to be copied manually.
 - Painting will pick randomly from the list of prefabs without weights.
 - Painted prefabs will be spawned as a child of the Actor containing the painter script.
 - **Continuous Paint** mode might not undo spawned prefabs as smoothly as regular paint mode, along with the box-select showing up when click-and-dragging in the Editor viewport.
-- **Follow Slope** with **Position Offset** has not been implemented, the prefab will be offset in world space at the moment.
 - Because it's fighting the selection of the editor itself, you will see the gizmo flash breefly of the thing you click on to paint prefabs.
